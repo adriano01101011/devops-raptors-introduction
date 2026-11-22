@@ -11,7 +11,7 @@
       specialArgs = { inherit inputs; };
       modules = [
         ./general-configuration.nix
-        ./adrian-vm.nix
+        ./device-specific/adrian-vm.nix
       ];
     };
 
@@ -20,7 +20,7 @@
       specialArgs = { inherit inputs; };
       modules = [
         ./general-configuration.nix
-        ./klewin-vm.nix
+        ./device-specific/klewin-vm.nix
       ];
     };
 

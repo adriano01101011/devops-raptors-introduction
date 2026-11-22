@@ -3,7 +3,7 @@
 {
   imports =
     [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
+      ./device-specific/hardware-configuration.nix
       ./package-lists.nix
     ];
 
