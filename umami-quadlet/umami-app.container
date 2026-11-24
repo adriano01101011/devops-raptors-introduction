@@ -1,0 +1,31 @@
+[Unit]
+After=umami-db.service
+Requires=umami-db.service
+
+[Container]
+Image=umami-app.image
+ContainerName=umami-app
+Network=umami.network
+RunInit=true
+
+Environment=DATABASE_URL=postgresql://umami:umami@db:5432/umami
+# Wygenerowane openssl rand -hex 32
+Environment=APP_SECRET=a845dd9119a620b64c4e96706e1a625c850a7230d171354cce63cbd77bf7d56d
+Environment=TWO_FACTOR_ENCRYPTION_KEY=0865812a0831b363cf86bf77fb57a2138aa75d8646d1a869648a6b5bc202ca21
+
+HealthCmd=curl http://localhost:3000/api/heartbeat
+HealthInterval=5s
+HealthTimeout=5s
+HealthRetries=5
+
+Label=traefik.enable=true
+Label=traefik.docker.network=umamiNet
+Label=traefik.http.routers.umami.rule=Host(`umami.adrian-klewin.local`)
+Label=traefik.http.routers.umami.entrypoints=web
+Label=traefik.http.services.umami.loadbalancer.server.port=3000
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

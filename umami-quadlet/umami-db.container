@@ -1,0 +1,21 @@
+[Container]
+Image=docker.io/library/postgres:15-alpine
+ContainerName=db
+Network=umami.network
+Volume=umami-db-data:/var/lib/postgresql/data
+
+Environment=POSTGRES_DB=umami
+Environment=POSTGRES_USER=umami
+Environment=POSTGRES_PASSWORD=umami
+
+HealthCmd=pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB
+HealthInterval=5s
+HealthTimeout=5s
+HealthRetries=5
+Notify=healthy
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
