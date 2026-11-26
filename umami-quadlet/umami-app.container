@@ -13,7 +13,7 @@ Environment=DATABASE_URL=postgresql://umami:umami@db:5432/umami
 Environment=APP_SECRET=a845dd9119a620b64c4e96706e1a625c850a7230d171354cce63cbd77bf7d56d
 Environment=TWO_FACTOR_ENCRYPTION_KEY=0865812a0831b363cf86bf77fb57a2138aa75d8646d1a869648a6b5bc202ca21
 
-HealthCmd=curl http://localhost:3000/api/heartbeat
+HealthCmd=curl -fsS http://localhost:3000/api/heartbeat
 HealthInterval=5s
 HealthTimeout=5s
 HealthRetries=5
