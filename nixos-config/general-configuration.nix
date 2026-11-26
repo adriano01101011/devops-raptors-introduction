@@ -65,6 +65,10 @@
     hashedPassword = "$6$DefZfMvMtHWycnxC$MG476L5m3lKYVK8lUTFymHFDw3UZoW9QXcD6Yq6FWm5tyR3zWcU5jMOrYM/vMnEdgjEqs3QT7XzTtaovlQIZm/";
   };
 
+  users.users.root = {
+    hashedPassword = "$6$DefZfMvMtHWycnxC$MG476L5m3lKYVK8lUTFymHFDw3UZoW9QXcD6Yq6FWm5tyR3zWcU5jMOrYM/vMnEdgjEqs3QT7XzTtaovlQIZm/";
+  };
+
   # programs.firefox.enable = true;
 
   # List packages installed in system profile.
